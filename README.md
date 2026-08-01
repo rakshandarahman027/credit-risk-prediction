@@ -79,9 +79,7 @@ being the best overall balance.
 Here's the confusion matrix for the XGBoost model, which shows this 
 same tradeoff visually — out of 2,005 people who actually defaulted, 
 it correctly caught 1,419 of them, while flagging 4,675 safe borrowers 
-as risky along the way:
-
-![Confusion Matrix](confusion_matrix.png)
+as risky along the way.
 
 ## What SHAP revealed
 
