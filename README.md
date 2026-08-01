@@ -46,7 +46,13 @@ where it struggles, and why.
      tree specifically tries to fix the mistakes the earlier trees 
      made, which usually makes it a bit sharper than Random Forest.
 
-4. **Used SHAP to explain the model's decisions.** A model that just 
+4. **Tried engineering new features** — like combining all the 
+   "late payment" columns into one overall lateness score, and a 
+   debt-per-credit-line ratio. This didn't meaningfully improve the 
+   model, which itself was a useful finding: the original columns 
+   already captured most of that signal.
+
+5. **Used SHAP to explain the model's decisions.** A model that just 
    spits out "risky" or "not risky" isn't very trustworthy on its own. 
    SHAP shows which specific factors pushed a prediction one way or 
    the other, which turns a black box into something you can actually 
@@ -69,6 +75,13 @@ Forest became very cautious and precise but missed most actual
 defaulters, while Logistic Regression and XGBoost caught more 
 defaulters but with more false alarms along the way. XGBoost ended up 
 being the best overall balance.
+
+Here's the confusion matrix for the XGBoost model, which shows this 
+same tradeoff visually — out of 2,005 people who actually defaulted, 
+it correctly caught 1,419 of them, while flagging 4,675 safe borrowers 
+as risky along the way:
+
+![Confusion Matrix](confusion_matrix.png)
 
 ## What SHAP revealed
 
